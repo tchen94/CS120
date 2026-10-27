@@ -38,7 +38,6 @@ const handleBlockHover = (event) => {
 };
 
 const Block = ({ color, number }) => {
-  console.log({ color, number });
   return (
     <div
       className="block"
