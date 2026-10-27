@@ -1,0 +1,31 @@
+/* I have to have these in order to center the grid bothways in the viewport */
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.block {
+  width: 44px;
+  height: 44px;
+  box-sizing: border-box;
+  border: 1px solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 26px;
+}
+
+.color-grid {
+  /* Center it in the middle of the page in all angles */
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  gap: 0;
+}

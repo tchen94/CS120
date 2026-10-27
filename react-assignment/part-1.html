@@ -1,0 +1,49 @@
+<html>  
+  <head>
+    <title>Animal Flashcards</title>
+    <script src="https://unpkg.com/react@17/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const ANIMAL_TITLE = "Animal Flashcards";  
+      const animals = [
+        { name: 'Dog', sound: 'woof' },
+        { name: 'Cat', sound: 'meow' },
+        { name: 'Fox', sound: 'yip (I think...)' },
+        { name: 'Frog', sound: 'ribbit' }
+      ];
+
+      function AnimalButton({ animal }) {
+        // Syntatic sugar to destructure the animal object into name and sound variables
+        const { name, sound } = animal;
+          
+        // Handle button click to show the animal sound in an alert
+        const handleClick = () => {
+          alert(`The ${name.toLowerCase()} says ${sound}`);
+        };
+
+        return (
+          <button onClick={handleClick}>{name}</button>
+        );
+      }
+
+      function App() {
+        return (
+          <div>
+            <h1>{ANIMAL_TITLE}</h1>
+            {animals.map((animal, index) => (
+              // Using index as a key to get rid of console warning.
+              <AnimalButton key={index} animal={animal} />
+            ))}
+          </div>
+        );
+      }
+
+      ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+  </body>
+</html>
